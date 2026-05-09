@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> LR Platinum | Premium Bikes & Tires Sri Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f4f6f8;
+            --bg-card: #ffffff;
+            --fg-primary: #111111;
+            --fg-secondary: #555555;
+            --accent: #d90429;
+            --accent-light: #ffebef;
+            --border: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-secondary);
+            color: var(--fg-primary);
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Orbitron', sans-serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(217, 4, 41, 0.4);
+            background: #b80324;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--fg-primary);
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: rgba(217, 4, 41, 0.2);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Hero Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Text Gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #d90429 0%, #ff4d6d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            padding: 80px 20px 20px;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* Filter Tabs */
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--fg-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(217, 4, 41, 0.2);
+        }
+        .filter-btn:not(.active):hover {
+            border-color: var(--fg-primary);
+            color: var(--fg-primary);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) translateY(-5px); }
+
+        /* Image Aspect Ratios */
+        .img-square { aspect-ratio: 1 / 1; object-fit: cover; }
+        .img-video { aspect-ratio: 4 / 3; object-fit: cover; }
+        
+        /* Detail Modal Slider */
+        .slider-container { position: relative; overflow: hidden; }
+        .slider-track { display: flex; transition: transform 0.5s ease; }
+        .slider-slide { min-width: 100%; }
+        .slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.8); border: none; width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;
+        }
+        .slider-btn:hover { background: white; }
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+
+        /* Decorative Backgrounds */
+        .hero-bg-pattern {
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Mobile Side Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-3xl">&times;</button>
+        <nav class="flex flex-col gap-6">
+            <a href="#home" onclick="toggleMobileMenu()" class="text-lg font-semibold">Home</a>
+            <a href="#bikes" onclick="toggleMobileMenu()" class="text-lg font-semibold">Bikes</a>
+            <a href="#tires" onclick="toggleMobileMenu()" class="text-lg font-semibold">Tires</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="text-lg font-semibold">Services</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="text-lg font-semibold">Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-lg font-semibold">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="font-display font-bold text-xl md:text-2xl tracking-wider">
+                    <span class="text-black">LR</span><span class="text-gradient">PLATINUM</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">Home</a>
+                    <a href="#bikes" class="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">Bikes</a>
+                    <a href="#tires" class="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">Tires</a>
+                    <a href="#services" class="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">Services</a>
+                    <a href="#testimonials" class="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">Reviews</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('cartModal')" class="p-2 relative" aria-label="Cart">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+                    
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+
+                    <a href="#contact" class="btn-primary text-xs md:text-sm hidden sm:block">
+                        Get Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-36 md:pb-28 bg-white hero-bg-pattern overflow-hidden relative">
+        <div class="absolute top-20 right-0 w-96 h-96 bg-red-100 rounded-full filter blur-3xl opacity-30 -z-0"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-blue-100 rounded-full filter blur-3xl opacity-30 -z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="reveal text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-red-600 bg-red-50 mb-6 border border-red-100">
+                    <span class="w-2 h-2 bg-red-600 rounded-full animate-pulse"></span>
+                    Sri Lanka's #1 Showroom
+                </span>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl font-black text-gray-900 leading-tight mb-6">
+                    Unleash The <span class="text-gradient">Rider</span> In You
+                </h1>
+                <p class="text-base md:text-lg text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                    Discover premium motorcycles, top-tier tires, and professional servicing. We don't just sell bikes; we fuel your passion.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                    <a href="#bikes" class="btn-primary text-sm md:text-base flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        View Collection
+                    </a>
+                    <a href="#contact" class="btn-ghost text-sm md:text-base">Book a Test Ride</a>
+                </div>
+            </div>
+
+            <div class="relative reveal-right">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                    <img src="brutali.png" 
+                         alt="Featured Bike" 
+                         class="w-full h-auto object-cover img-video transform hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    
+                    <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-6 py-3 rounded-xl shadow-xl border border-gray-100 float-animation">
+                        <div class="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Featured Model</div>
+                        <div class="font-display font-black text-lg text-gray-900">MV Agusta - Brutale 1000 RR
+</div>
+                        
+                    </div>
+                </div>
+                <div class="absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-red-50 rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(45deg, #fff 1px, transparent 1px), linear-gradient(-45deg, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal" style="transition-delay: 0.1s">
+                    <div class="text-3xl md:text-4xl font-black font-display text-gradient mb-2" data-target="1500">0</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider">Bikes Sold</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s">
+                    <div class="text-3xl md:text-4xl font-black font-display text-gradient mb-2" data-target="12">0</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s">
+                    <div class="text-3xl md:text-4xl font-black font-display text-gradient mb-2" data-target="98">0</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider">% Happy Clients</div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.4s">
+                    <div class="text-3xl md:text-4xl font-black font-display text-gradient mb-2" data-target="50">0</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider">Brands Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bike Categories Section -->
+    <section id="bikes" class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-red-600 bg-red-50 uppercase tracking-wider mb-3">Our Fleet</span>
+                <h2 class="font-display text-3xl md:text-5xl font-black mt-1 text-gray-900">FIND YOUR <span class="text-gradient">RIDE</span></h2>
+                <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm">From city commuters to track monsters, we have the perfect machine waiting for you.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button class="tab-btn filter-btn active" data-tab="all">All</button>
+                <button class="tab-btn filter-btn" data-tab="sports">Sports</button>
+                <button class="tab-btn filter-btn" data-tab="naked">Naked</button>
+                <button class="tab-btn filter-btn" data-tab="adventure">Adventure</button>
+                <button class="tab-btn filter-btn" data-tab="scooters">Scooters</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="bikeGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="py-12 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center reveal">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">Official Partners & Authorized Dealers</p>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="font-display text-xl font-bold text-gray-800">YAMAHA</div>
+                <div class="font-display text-xl font-bold text-gray-800">HONDA</div>
+                <div class="font-display text-xl font-bold text-gray-800">KTM</div>
+                <div class="font-display text-xl font-bold text-gray-800">DUCATI</div>
+                <div class="font-display text-xl font-bold text-gray-800">Bajaj</div>
+                <div class="font-display text-xl font-bold text-gray-800">RE</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tire Section -->
+    <section id="tires" class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-red-600 bg-red-50 uppercase tracking-wider mb-3">Performance Gear</span>
+                <h2 class="font-display text-3xl md:text-5xl font-black mt-1 text-gray-900">PREMIUM <span class="text-gradient">TIRES</span></h2>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-10">
+                <button class="tire-filter-btn filter-btn active" data-type="all">All</button>
+                <button class="tire-filter-btn filter-btn" data-type="Racing">Racing</button>
+                <button class="tire-filter-btn filter-btn" data-type="Off-road">Off-road</button>
+                <button class="tire-filter-btn filter-btn" data-type="Tubeless">Tubeless</button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6" id="tireGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-red-400 bg-red-900/50 uppercase tracking-wider mb-3">Garage</span>
+                <h2 class="font-display text-3xl md:text-5xl font-black mt-1">OUR <span class="text-gradient">SERVICES</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6" id="servicesGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-red-600 bg-red-50 uppercase tracking-wider mb-3">Testimonials</span>
+                <h2 class="font-display text-3xl md:text-5xl font-black mt-1 text-gray-900">WHAT OUR <span class="text-gradient">RIDERS</span> SAY</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 reveal-left">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"Best place to buy a bike in Colombo. Genuine parts and very professional staff. Highly recommended!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm">Kasun Perera</div>
+                            <div class="text-xs text-gray-400">Duke 390 Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 reveal" style="transition-delay: 0.1s">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"They fixed my R15's engine issue that 3 other mechanics couldn't figure out. True experts!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm">Amal Fernando</div>
+                            <div class="text-xs text-gray-400">Yamaha R15 Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 reveal-right">
+                    <div class="flex gap-1 text-yellow-400 mb-4">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"Great prices on tires and they have stock when no one else does. My go-to shop now."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+                        <div>
+                            <div class="font-bold text-sm">Nuwan Silva</div>
+                            <div class="text-xs text-gray-400">Honda CB Owner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-red-600 bg-red-50 uppercase tracking-wider mb-3">Location</span>
+                <h2 class="font-display text-3xl md:text-5xl font-black mt-1 text-gray-900">GET IN <span class="text-gradient">TOUCH</span></h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="reveal-left space-y-8">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                        <h3 class="font-display font-bold text-lg mb-4 text-gray-900">Visit Our Showroom</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600 flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-gray-900">Address</h4>
+                                    <p class="text-gray-600 text-sm">123 Main Street, Colombo 05, Sri Lanka</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600 flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-gray-900">Hotline</h4>
+                                    <p class="text-gray-600 text-sm">+94 74 080 2427</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center text-red-600 flex-shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-gray-900">Open Hours</h4>
+                                    <p class="text-gray-600 text-sm">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-48 rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+                         <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Map Location">
+                    </div>
+                </div>
+
+                <div class="reveal-right bg-white p-8 rounded-2xl border border-gray-200 shadow-lg" style="transition-delay: 0.2s;">
+                    <h3 class="font-display text-xl font-bold mb-6 text-gray-900">Book a Service</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:outline-none focus:border-red-500 transition-colors focus:ring-2 focus:ring-red-100" required>
+                        <input type="tel" placeholder="Phone Number" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:outline-none focus:border-red-500 transition-colors focus:ring-2 focus:ring-red-100" required>
+                        <select class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:outline-none focus:border-red-500 transition-colors text-gray-500">
+                            <option>Select Service Type</option>
+                            <option>Full Service</option>
+                            <option>Tire Change</option>
+                            <option>Engine Repair</option>
+                            <option>Spare Parts</option>
+                        </select>
+                        <textarea placeholder="Message (Optional)" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:outline-none focus:border-red-500 transition-colors min-h-[100px] focus:ring-2 focus:ring-red-100"></textarea>
+                        <button type="submit" class="btn-primary w-full text-sm flex items-center justify-center gap-2">
+                            Submit Request
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <h2 class="font-display text-2xl text-white mb-4"><span class="text-white">LR</span><span class="text-gradient">PLATINUM</span></h2>
+                    <p class="text-sm max-w-sm">Sri Lanka's premier destination for premium motorcycles, quality tires, and expert servicing. Ride with confidence.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#bikes" class="hover:text-white transition-colors">Bikes</a></li>
+                        <li><a href="#tires" class="hover:text-white transition-colors">Tires</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="hover:text-white transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+                        <a href="#" class="hover:text-white transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-xs">&copy; 2026 LR Platinum. All rights reserved. Designed by Prabod.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/94740802427" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[2000] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md p-6 transform scale-95 transition-transform duration-300" id="cartContent">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-display text-lg font-bold text-gray-900">Your Cart</h3>
+                <button onclick="closeModal('cartModal')" class="p-2 text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <div id="cartItems" class="space-y-3 max-h-[60vh] overflow-y-auto">
+                <p class="text-gray-500 text-center py-8 text-sm">Your cart is empty</p>
+            </div>
+            <div id="cartFooter" class="hidden border-t pt-4 mt-4">
+                <div class="flex justify-between font-bold mb-4 text-sm">
+                    <span>Total:</span>
+                    <span id="totalPrice" class="text-gradient">LKR 0</span>
+                </div>
+                <a href="https://wa.me/94740802427?text=I'm interested in purchasing items from LR Platinum" target="_blank" class="btn-primary w-full block text-center text-sm">
+                    Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[2000] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative" id="detailContent">
+            <!-- Content populated by JS -->
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const bikesData = {
+            sports: [
+                { 
+                    id: 1, 
+                    name: 'BMW S1000R', 
+                    price: 2000000, 
+                    image: 'BMW_S1000R.jpeg', 
+                    desc: 'The Yamaha R15 V4 is a sporty motorcycle known for its performance and style.',
+                    specs: { Engine: '998cc', Power: '18.1 HP', TopSpeed: '300 km/h' },
+                    gallery: [
+                        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+                        'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=800',
+                        'https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=800'
+                    ]
+                },
+                { 
+                    id: 2, 
+                    name: 'Ducati Panigale V4S', 
+                    price: 8500000, 
+                    image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=600&auto=format&fit=crop', 
+                    desc: 'Experience the pinnacle of Italian engineering with the Ducati Panigale V4S.',
+                    specs: { Engine: '1103cc', Power: '214 HP', TopSpeed: '299 km/h' },
+                    gallery: [
+                        'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=800',
+                        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800',
+                        'https://images.unsplash.com/photo-1558981359-2c18b4a8c6a6?q=80&w=800'
+                    ]
+                },
+                { 
+                    id: 3, 
+                    name: 'KTM RC 200', 
+                    price: 2800000, 
+                    image: 'https://images.unsplash.com/photo-1622185135505-2d795003994a?q=80&w=600&auto=format&fit=crop', 
+                    desc: 'The KTM RC 200 is a fierce competitor on the track and the street.',
+                    specs: { Engine: '199.5cc', Power: '25 HP', TopSpeed: '140 km/h' },
+                    gallery: [
+                        'https://images.unsplash.com/photo-1622185135505-2d795003994a?q=80&w=800',
+                        'https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=800'
+                    ]
+                }
+            ],
+            naked: [
+                { 
+                    id: 4, 
+                    name: 'KTM Duke 200', 
+                    price: 2600000, 
+                    image: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?q=80&w=600&auto=format&fit=crop', 
+                    desc: 'The KTM Duke 200 offers a perfect blend of aggression and agility.',
+                    specs: { Engine: '199.5cc', Power: '25 HP', TopSpeed: '135 km/h' },
+                    gallery: [
+                        'https://images.unsplash.com/photo-1609630875171-b1321377ee65?q=80&w=800',
+                        'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=800'
+                    ]
+                },
+                { 
+                    id: 5, 
+                    name: 'Yamaha MT-15', 
+                    price: 1800000, 
+                    image: 'https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?q=80&w=600&auto=format&fit=crop', 
+                    desc: 'The Yamaha MT-15 is a compact monster with stunning looks.',
+                    specs: { Engine: '155cc', Power: '18.4 HP', TopSpeed: '130 km/h' },
+                    gallery: [
+                        'https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?q=80&w=800'
+                    ]
+                }
+            ],
+            adventure: [
+                { 
+                    id: 6, 
+                    name: 'Royal Enfield Himalayan', 
+                    price: 3800000, 
+                    image: 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=600&auto=format&fit=crop', 
+                    desc: 'Built for the Himalayas, ready for any adventure you throw at it.',
+                    specs: { Engine: '411cc', Power: '24.3 HP', TopSpeed: '130 km/h' },
+                    gallery: [
+                        'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=800',
+                        'https://images.unsplash.com/photo-1558981033-0f0309284409?q=80&w=800'
+                    ]
+                }
+            ],
+
+        };
+
+        const tiresData = [
+            { id: 101, name: 'Michelin Pilot Power', type: 'Racing', price: 45000, image: 'michelin_pilot power_tire.png', desc: 'Excellent grip for sporty riding on the road.', specs: { 'Compound': 'Soft', 'Durability': 'Medium' }, gallery: ['michelin_pilot power_tire.png'] },
+            { id: 102, name: 'Dunlop Geomax', type: 'Off-road', price: 38000, image: 'Dunlop_Geomax_tire.png', desc: 'Designed for dirt and off-road adventures.', specs: { 'Compound': 'Hard', 'Durability': 'High' }, gallery: ['Dunlop_Geomax_tire.png'] },
+            { id: 103, name: 'CEAT Zoom', type: 'Tubeless', price: 25000, image: 'CEAT_Zoom.png', desc: 'Reliable tubeless tire for daily commuting.', specs: { 'Compound': 'Medium', 'Durability': 'High' }, gallery: ['CEAT_Zoom.png'] },
+            { id: 104, name: 'MRF Zapper', type: 'All-weather', price: 22000, image: 'MRF_Zapper_tire Background Removed.png', desc: 'All-weather performance for any condition.', specs: { 'Compound': 'All-season', 'Durability': 'High' }, gallery: ['MRF_Zapper_tire Background Removed.png'] },
+            { id: 105, name: 'Pirelli Angel GT', type: 'Racing', price: 52000, image: 'Pirelli_Angel_GT_tire Background Removed.png', desc: 'Top-tier sport touring tire.', specs: { 'Compound': 'Dual', 'Durability': 'High' }, gallery: ['Pirelli_Angel_GT_tire Background Removed.png'] },
+            { id: 106, name: 'Bridgestone Battlax', type: 'All-weather', price: 48000, image: 'Bridgestone_Battlax_tire.png', desc: 'High performance street tire.', specs: { 'Compound': 'Silica', 'Durability': 'Medium' }, gallery: ['Bridgestone_Battlax_tire.png'] }
+        ];
+
+        const servicesData = [
+            { icon: 'wrench', title: 'General Service', desc: 'Complete checkup' },
+            { icon: 'cog', title: 'Engine Tune-up', desc: 'Performance boost' },
+            { icon: 'disc', title: 'Tire Change', desc: 'Fitting & Balancing' },
+            { icon: 'zap', title: 'Electrical Work', desc: 'Wiring solutions' }
+        ];
+
+        // State
+        let cart = [];
+        let currentBikeTab = 'all';
+        let currentTireFilter = 'all';
+        let currentDetailItem = null;
+        let currentSliderIndex = 0;
+        let observer = null; 
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initScrollReveal();
+            initCounterAnimation();
+            renderBikes(currentBikeTab);
+            renderTires(currentTireFilter);
+            renderServices();
+            initTabs();
+            initFilters();
+        });
+
+        // Scroll Reveal
+        function initScrollReveal() {
+            if(observer) observer.disconnect(); 
+            
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+            
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Counter Animation
+        function initCounterAnimation() {
+            const counters = document.querySelectorAll('[data-target]');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const increment = target / 50; 
+
+                        const updateCount = () => {
+                            const count = +counter.innerText.replace(/\D/g,''); 
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + increment);
+                                setTimeout(updateCount, 30);
+                            } else {
+                                counter.innerText = target + (counter.closest('.reveal').querySelector('.text-xs').innerText.includes('%') ? '%' : '+');
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter); 
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Tabs (Bikes)
+        function initTabs() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentBikeTab = this.dataset.tab;
+                    renderBikes(currentBikeTab);
+                });
+            });
+        }
+
+        // Filters (Tires)
+        function initFilters() {
+            document.querySelectorAll('.tire-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.tire-filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentTireFilter = this.dataset.type;
+                    renderTires(currentTireFilter);
+                });
+            });
+        }
+
+        // Render Bikes
+        function renderBikes(category) {
+            const grid = document.getElementById('bikeGrid');
+            let bikes = [];
+            
+            if (category === 'all') {
+                bikes = Object.values(bikesData).flat();
+            } else {
+                bikes = bikesData[category] || [];
+            }
+
+            grid.innerHTML = bikes.map((bike, index) => `
+                <div class="product-card reveal" style="transition-delay: ${index * 0.1}s;">
+                    <div onclick="viewDetails(${bike.id}, 'bike')" class="relative overflow-hidden group cursor-pointer">
+                        <img src="${bike.image}" alt="${bike.name}" class="w-full img-video">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
+                             <div class="bg-white text-gray-800 px-6 py-3 rounded-lg text-sm font-bold shadow-lg pointer-events-none">
+                                Click for Details
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <h3 class="font-display font-bold text-lg mb-1 text-gray-900">${bike.name}</h3>
+                        <p class="text-red-600 font-bold text-sm mb-4">LKR ${bike.price.toLocaleString()}</p>
+                        <div class="mt-auto flex gap-3">
+                            <button onclick="viewDetails(${bike.id}, 'bike')" class="flex-1 py-2.5 border border-gray-200 rounded-lg text-xs font-bold hover:bg-gray-50 transition-colors text-gray-700">Quick View</button>
+                            <a href="https://wa.me/94740802427?text=I'm interested in ${bike.name}" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1 bg-green-500 text-white px-4 py-2.5 rounded-lg text-xs font-bold hover:bg-green-600 transition-colors shadow-sm">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Buy
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            initScrollReveal();
+        }
+
+        // Render Tires
+        function renderTires(filter) {
+            const grid = document.getElementById('tireGrid');
+            const tires = filter === 'all' ? tiresData : tiresData.filter(t => t.type === filter);
+            
+            grid.innerHTML = tires.map(tire => `
+                <div class="product-card">
+                    <div class="relative overflow-hidden group">
+                        <img src="${tire.image}" alt="${tire.name}" class="w-full img-square">
+                        <span class="absolute top-2 right-2 bg-white/90 text-[10px] px-2 py-1 rounded-full font-bold text-gray-700 shadow-sm">${tire.type}</span>
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
+                             <button onclick="viewDetails(${tire.id}, 'tire')" class="bg-white text-gray-800 px-4 py-2 rounded text-xs font-bold">
+                                Details
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-3 flex-grow flex flex-col">
+                        <h4 class="font-bold text-sm mb-1 text-gray-900">${tire.name}</h4>
+                        <p class="text-red-600 font-bold text-xs mb-2">LKR ${tire.price.toLocaleString()}</p>
+                        <div class="flex gap-2 mt-auto">
+                            <button onclick="addToCart(${tire.id}, 'tire')" class="flex-1 text-[10px] py-1.5 border border-gray-200 rounded hover:bg-gray-50 transition-colors font-semibold">Add</button>
+                            <a href="https://wa.me/94740802427?text=I'm interested in ${tire.name} tire" target="_blank" class="flex-1 text-[10px] py-1.5 bg-green-500 text-white rounded text-center hover:bg-green-600 transition-colors font-semibold">Buy</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Services
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            const icons = {
+                wrench: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>',
+                cog: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>',
+                disc: '<circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/>',
+                zap: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>'
+            };
+
+            grid.innerHTML = servicesData.map(s => `
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-red-500 transition-all duration-300 text-center flex flex-col items-center group">
+                    <div class="w-12 h-12 mb-4 rounded-full bg-red-900/50 flex items-center justify-center text-red-400 group-hover:bg-red-500 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[s.icon]}</svg>
+                    </div>
+                    <h4 class="font-bold text-sm mb-1 text-white">${s.title}</h4>
+                    <p class="text-xs text-gray-400">${s.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Detail View Logic
+        function viewDetails(id, type) {
+            const item = type === 'bike' 
+                ? Object.values(bikesData).flat().find(b => b.id === id)
+                : tiresData.find(t => t.id === id);
+            
+            if (!item) return;
+
+            currentDetailItem = item;
+            currentSliderIndex = 0;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('detailContent');
+
+            const specsHtml = item.specs ? Object.entries(item.specs).map(([key, val]) => `
+                <div class="flex justify-between text-sm py-2 border-b border-gray-100">
+                    <span class="text-gray-500">${key}</span>
+                    <span class="font-semibold text-gray-900">${val}</span>
+                </div>
+            `).join('') : '';
+
+            content.innerHTML = `
+                <button onclick="closeModal('detailModal')" class="absolute top-4 right-4 bg-white/80 backdrop-blur rounded-full p-2 text-gray-600 hover:bg-white z-10 text-xl">&times;</button>
+                
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div class="slider-container bg-gray-100 relative min-h-[300px]">
+                        <div class="slider-track" id="sliderTrack">
+                            ${item.gallery.map(img => `
+                                <div class="slider-slide">
+                                    <img src="${img}" class="w-full h-64 md:h-96 object-cover" alt="${item.name}">
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${item.gallery.length > 1 ? `
+                            <button onclick="slide(-1)" class="slider-btn prev"><</button>
+                            <button onclick="slide(1)" class="slider-btn next">></button>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-6 md:p-8 flex flex-col">
+                        <span class="text-xs font-semibold text-red-600 uppercase tracking-wider">${type === 'bike' ? 'Motorcycle' : item.type}</span>
+                        <h2 class="font-display text-2xl md:text-3xl font-bold mt-1 mb-2 text-gray-900">${item.name}</h2>
+                        <p class="text-2xl font-bold text-gradient mb-4">LKR ${item.price.toLocaleString()}</p>
+                        
+                        <p class="text-gray-600 text-sm mb-6">${item.desc || 'High quality product suitable for your ride.'}</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold text-sm mb-2 text-gray-800">Specifications</h4>
+                            ${specsHtml}
+                        </div>
+
+                        <div class="mt-auto flex flex-col gap-3">
+                            <a href="https://wa.me/94740802427?text=I'm interested in ${item.name}" target="_blank" class="btn-primary w-full text-center flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Order via WhatsApp
+                            </a>
+                            <button onclick="addToCart(${item.id}, '${type}')" class="btn-ghost w-full">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            openModal('detailModal');
+        }
+
+        function slide(direction) {
+            if (!currentDetailItem) return;
+            const track = document.getElementById('sliderTrack');
+            const totalSlides = currentDetailItem.gallery.length;
+            
+            currentSliderIndex += direction;
+            if (currentSliderIndex < 0) currentSliderIndex = totalSlides - 1;
+            if (currentSliderIndex >= totalSlides) currentSliderIndex = 0;
+            
+            track.style.transform = `translateX(-${currentSliderIndex * 100}%)`;
+        }
+
+        // Cart Logic
+        function addToCart(id, type) {
+            const item = type === 'bike' 
+                ? Object.values(bikesData).flat().find(b => b.id === id)
+                : tiresData.find(t => t.id === id);
+            
+            if (item) {
+                cart.push(item);
+                updateCart();
+                alert(`${item.name} added to cart!`);
+            }
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const itemsContainer = document.getElementById('cartItems');
+            const footer = document.getElementById('cartFooter');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="text-gray-500 text-center py-8 text-sm">Your cart is empty</p>';
+                footer.classList.add('hidden');
+            } else {
+                itemsContainer.innerHTML = cart.map((item, index) => `
+                    <div class="flex items-center gap-3 border-b pb-3">
+                        <img src="${item.image}" class="w-14 h-14 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-xs text-gray-900">${item.name}</h4>
+                            <p class="text-red-600 text-xs font-bold">LKR ${item.price.toLocaleString()}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 text-lg font-bold">&times;</button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('totalPrice').textContent = `LKR ${total.toLocaleString()}`;
+                footer.classList.remove('hidden');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                const content = modal.querySelector('#detailContent, #cartContent');
+                if(content) content.classList.remove('scale-95');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('opacity-0');
+            const content = modal.querySelector('#detailContent, #cartContent');
+            if(content) content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
